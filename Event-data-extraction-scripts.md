@@ -93,3 +93,35 @@
   console.log('Copied ' + entries.length + ' entries')
 })()
 ```
+
+## PABAT! 2015~2013 seasons
+
+```js
+(() => {
+  const asNumber = x => {
+    const v = +x
+    return v === 0 ? 0 : (v || null)
+  }
+
+  const entries = [...document.querySelectorAll('td[width="435"]>table[width="430"]')]
+    .map(el => {
+      const m = el.querySelector('tr:nth-of-type(4)>td')
+        .textContent
+        .replace(/\s+/g, ' ')
+        .match(/impre : (\S+) \| median : (\S+) \| total : (\S+)/)
+      return {
+        entryId: el.querySelector('tr:nth-of-type(3) a').href.match(/num=(\d+)/)[1],
+        url: el.querySelector('tr:nth-of-type(3) a').href,
+        title: el.querySelector('tr:nth-of-type(3) strong a').textContent.trim(),
+        artist: el.querySelector('tr:nth-of-type(1)>td[colspan="3"]').textContent.trim(),
+        genre: el.querySelector('tr:nth-of-type(2)>td').textContent.trim(),
+        impressions: asNumber(m && m[1]),
+        total: asNumber(m && m[3]),
+        median: asNumber(m && m[2]),
+      }
+    })
+
+  copy({ $set: { entries } })
+  console.log('Copied ' + entries.length + ' entries')
+})()
+```
