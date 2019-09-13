@@ -9,6 +9,7 @@
 
   const entries = [...document.querySelectorAll('li>.no')].map(el => el.parentNode)
     .map(el => {
+      Array.from(el.querySelectorAll('.artist>p')).forEach(el => el.remove())
       return {
         entryId: el.querySelector('.no').textContent.trim(),
         url: el.querySelector('a').href,
