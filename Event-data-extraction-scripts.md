@@ -27,6 +27,39 @@
 })()
 ```
 
+## event.yaruki0
+
+```js
+(() => {
+  const asNumber = x => {
+    const v = +x
+    return v === 0 ? 0 : (v || null)
+  }
+  const imageText = el => {
+    const img = el.querySelector('img')
+    return img ? img.title : el.textContent.trim()
+  }
+
+  const entries = [...document.querySelectorAll('tr>.title')].map(el => el.parentNode)
+    .map(el => {
+      return {
+        entryId: el.querySelector('.id').textContent.trim(),
+        url: el.querySelector('.title>a').href,
+        title: el.querySelector('.title>a').textContent.trim(),
+        artist: el.querySelector('.name').textContent.trim(),
+        genre: el.querySelector('.genre').textContent.trim(),
+        team: imageText(el.closest('.entrylist').previousSibling),
+        impressions: asNumber(el.querySelector('.impre').textContent.trim()),
+        total: asNumber(el.querySelector('.total').textContent.trim()),
+        average: asNumber(el.querySelector('.average').textContent.trim()),
+      }
+    })
+
+  copy({ $set: { entries } })
+  console.log('Copied ' + entries.length + ' entries')
+})()
+```
+
 ## Digital Emergency Exit
 
 ```js
