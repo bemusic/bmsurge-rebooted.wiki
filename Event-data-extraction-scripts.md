@@ -26,7 +26,7 @@
   })
 
   copy({ $set: { entries } })
-  console.log('Copied ' + result.length + ' entries')
+  console.log('Copied ' + entries.length + ' entries')
 })()
 ```
 
