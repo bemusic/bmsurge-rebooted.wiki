@@ -1,3 +1,31 @@
+## venue.bmssearch
+
+```js
+(() => {
+  const asNumber = x => {
+    const v = +x
+    return v === 0 ? 0 : (v || null)
+  }
+
+  const entries = [...document.querySelectorAll('li>.no')].map(el => el.parentNode)
+    .map(el => {
+      return {
+        entryId: el.querySelector('.no').textContent.trim(),
+        url: el.querySelector('a').href,
+        title: el.querySelector('.title>a').textContent.trim(),
+        artist: el.querySelector('.artist').textContent.trim(),
+        genre: el.querySelector('.genre').textContent.trim(),
+        impressions: asNumber(el.querySelector('.impre').textContent.trim()),
+        total: asNumber(el.querySelector('.total').textContent.trim()),
+        average: asNumber(el.querySelector('.average').textContent.trim()),
+      }
+    })
+
+  copy({ $set: { entries } })
+  console.log('Copied ' + entries.length + ' entries')
+})()
+```
+
 ## Digital Emergency Exit
 
 ```js
