@@ -16,6 +16,7 @@
         title: el.querySelector('.title>a').textContent.trim(),
         artist: el.querySelector('.artist').textContent.trim(),
         genre: el.querySelector('.genre').textContent.trim(),
+        team: el.querySelector('.team').textContent.trim(),
         impressions: asNumber(el.querySelector('.impre').textContent.trim()),
         total: asNumber(el.querySelector('.total').textContent.trim()),
         average: asNumber(el.querySelector('.average').textContent.trim()),
