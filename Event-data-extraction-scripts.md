@@ -108,7 +108,7 @@
         .replace(/\s+/g, ' ')
         .match(/impre : (\S+) \| median : (\S+) \| total : (\S+)/)
       return {
-        entryId: el.querySelector('.pabat_readform_list_title_name a').href.match(/num=(\d+)/)[1],
+        entryId: el.querySelector('.pabat_readform_list_title_name a').href.match(/\bnum=(\d+)/)[1],
         url: el.querySelector('.pabat_readform_list_title_name a').href,
         title: el.querySelector('.pabat_readform_list_title_name').textContent.trim(),
         artist: el.querySelector('.pabat_readform_list_artist').textContent.trim(),
@@ -140,7 +140,7 @@
         .replace(/\s+/g, ' ')
         .match(/impre : (\S+) \| median : (\S+) \| total : (\S+)/)
       return {
-        entryId: el.querySelector('tr[bgcolor="#ffffff"]>td[height="24"][colspan="4"] a').href.match(/num=(\d+)/)[1],
+        entryId: el.querySelector('tr[bgcolor="#ffffff"]>td[height="24"][colspan="4"] a').href.match(/\bnum=(\d+)/)[1],
         url: el.querySelector('tr[bgcolor="#ffffff"]>td[height="24"][colspan="4"] a').href,
         title: el.querySelector('tr[bgcolor="#ffffff"]>td[height="24"][colspan="4"] a').textContent.trim(),
         artist: el.querySelector('tr[bgcolor="#9fdbec"]>td[width="284"]').textContent.trim(),
@@ -172,7 +172,7 @@
         .replace(/\s+/g, ' ')
         .match(/impre : (\S+) \| median : (\S+) \| total : (\S+)/)
       return {
-        entryId: el.querySelector('tr:nth-of-type(3) a').href.match(/num=(\d+)/)[1],
+        entryId: el.querySelector('tr:nth-of-type(3) a').href.match(/\bnum=(\d+)/)[1],
         url: el.querySelector('tr:nth-of-type(3) a').href,
         title: el.querySelector('tr:nth-of-type(3) strong a').textContent.trim(),
         artist: el.querySelector('tr:nth-of-type(1)>td[colspan="3"]').textContent.trim(),
