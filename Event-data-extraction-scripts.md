@@ -7,23 +7,23 @@
     return v === 0 ? 0 : (v || null)
   }
 
-  const entries = [...document.querySelectorAll('li>.no')].map(el => el.parentNode)
+  const entries = [...document.querySelectorAll('[class^="BmsListItem_list_item"]')]
     .map(el => {
-      Array.from(el.querySelectorAll('.artist>p')).forEach(el => el.remove())
+      Array.from(el.querySelectorAll('[class*="BmsListItem_hidden_artists"], [class*="BmsListItem_subartist"]')).forEach(el => el.remove())
       return {
-        entryId: el.querySelector('.no').textContent.trim(),
+        entryId: el.querySelector('[class*="BmsListItem_no"]').textContent.trim(),
         url: el.querySelector('a').href,
-        title: el.querySelector('.title>a').textContent.trim(),
-        artist: el.querySelector('.artist').textContent.trim(),
-        genre: el.querySelector('.genre').textContent.trim(),
-        team: el.querySelector('.team').textContent.trim(),
-        impressions: asNumber(el.querySelector('.impre').textContent.trim()),
-        total: asNumber(el.querySelector('.total').textContent.trim()),
-        average: asNumber(el.querySelector('.average').textContent.trim()),
+        title: el.querySelector('[class*="BmsListItem_title"]').textContent.trim(),
+        artist: el.querySelector('[class*="BmsListItem_artist"]').textContent.trim(),
+        genre: el.querySelector('[class*="BmsListItem_genre"]').textContent.trim(),
+        // team: el.querySelector('.team').textContent.trim(),
+        impressions: asNumber(el.querySelector('[class*="BmsListItem_impression_count"]').textContent.trim()),
+        total: asNumber(el.querySelector('[class*="BmsListItem_total_points"]').textContent.trim()),
+        average: asNumber(el.querySelector('[class*="BmsListItem_average_points"]').textContent.trim()),
       }
     })
 
-  copy({ $set: { entries } })
+  copy(entries)
   console.log('Copied ' + entries.length + ' entries')
 })()
 ```
